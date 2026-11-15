@@ -136,7 +136,7 @@ msgid "bad backtick expansion"
 msgstr "mauvaise expression backtick"
 
 #: src/jobs.c:28
-#, fuzzy, c-format
+#, c-format
 msgid "terminated on %s (core dumped)\n"
 msgstr "terminé sur %s (vidage de mémoire effectué)\n"
 
