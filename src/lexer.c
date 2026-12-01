@@ -306,11 +306,23 @@ token_t *next_token(source_t *src) {
 
 	// skip spaces
 	int c = get_char(src);
-	int in_comment = 0;
-	while (c == ' ' || c == '\t' || c == '#' || in_comment) {
-		if (c == '#') in_comment = 1;
-		c = get_char(src);
-		if (c == '\n' && in_comment) in_comment = 0;
+	while (c == '\\' || c == ' ' || c == '\t' || c == '#') {
+		if (c == '\\') {
+			if (peek_char(src) == '\n') {
+				get_char(src);
+				c = get_char(src);
+				continue;
+			} else {
+				break;
+			}
+		} else if (c == '#') {
+			// skip till of of the line
+			while (c != EOF && c != '\n') {
+				c = get_char(src);
+			}
+		} else {
+			c = get_char(src);
+		}
 	}
 
 	// operator that don't need peek
